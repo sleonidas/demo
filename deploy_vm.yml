@@ -1,0 +1,35 @@
+- name: Deploy VM to vSphere
+  hosts: localhost
+  gather_facts: no
+  vars:
+    vcenter_hostname: "your_vcenter_hostname"
+    vcenter_username: "your_vcenter_username"
+    vcenter_password: "your_vcenter_password"
+    datacenter_name: "your_datacenter"
+    cluster_name: "your_cluster"
+    vm_name: "test-vm"
+    vm_template: "your_vm_template"
+    vm_memory_mb: 2048
+    vm_num_cpus: 2
+    vm_disk_size_gb: 50
+
+  tasks:
+    - name: Create a virtual machine from a template
+      community.vmware.vmware_guest:
+        hostname: "{{ vcenter_hostname }}"
+        username: "{{ vcenter_username }}"
+        password: "{{ vcenter_password }}"
+        validate_certs: no
+        datacenter: "{{ datacenter_name }}"
+        cluster: "{{ cluster_name }}"
+        name: "{{ vm_name }}"
+        template: "{{ vm_template }}"
+        state: poweredon
+        hardware:
+          memory_mb: "{{ vm_memory_mb }}"
+          num_cpus: "{{ vm_num_cpus }}"
+        disk:
+          - size_gb: "{{ vm_disk_size_gb }}"
+            type: thin
+        wait_for_ip_address: yes
+      delegate_to: localhost
