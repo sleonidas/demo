@@ -11,6 +11,7 @@
     vm_template: "your_vm_template"
     vm_memory_mb: 2048
     vm_num_cpus: 2
+    vm_num_cpu_cores_per_socket: 1
     vm_disk_size_gb: 50
 
   tasks:
@@ -28,6 +29,7 @@
         hardware:
           memory_mb: "{{ vm_memory_mb }}"
           num_cpus: "{{ vm_num_cpus }}"
+          num_cpu_cores_per_socket: "{{ vm_num_cpu_cores_per_socket }}"
         disk:
           - size_gb: "{{ vm_disk_size_gb }}"
             type: thin
